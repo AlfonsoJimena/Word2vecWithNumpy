@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
-embeddings/*.npy
-embeddings/*.json
+*.npy
+word2vec_numpy/embeddings/*.json
 word2vec_numpy/data/corpus.txt
 .venv/
 venv/
