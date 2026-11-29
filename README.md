@@ -19,7 +19,7 @@ proyecto, donde pueda implementar este motor para un caso práctico y todo desde
 (con las limitaciones que esto implica, al ser local).
 
 Siendo sincero, y teniendo en cuenta mi background de estudiante de Ingeniería de Datos (Grado en Ingeniería y Sistemas de Datos en la UPM). Parte del sistema ha sido muy difícil de desarrollar y comprender.
-- La parte de ingeniería dentro del word2vec **(preprocesing.py y sampling.py)** no me supuso mucho esfuerzo, ya que este tipo de trabajo se ha cubierto muy bien en mi grado con asignaturas y proyectos de asignaturas.
+- La parte de ingeniería dentro del word2vec **(preprocessing.py y sampling.py)** no me supuso mucho esfuerzo, ya que este tipo de trabajo se ha cubierto muy bien en mi grado con asignaturas y proyectos de asignaturas.
 - La parte de matemática pura **(model.py y evaluate.py)** ha sido en su mayoría todo un reto. En la carrera hemos 
 profundizado en las matemáticas que hay detrás de un modelo, pero no hasta el punto de entender lo que un graduado en matemáticas entendería :P. Por tanto, ayudándome del paper original de Mikolov, papers que explican el paper de 
 Mikolov y herramientas de IA como Gemini, conseguí medio-entender el flujo de los datos y como iban actualizándose los pesos, gradientes y matrices en cada entrenamiento. Aunque este no es mi punto fuerte.
@@ -63,7 +63,7 @@ pip install -r requirements.txt
  
 ## Uso
  
-1. Coloca tu corpus de texto en la ruta data/corpus.txt.
+1. Coloca tu corpus de texto en la ruta word2vec_numpy/data/corpus.txt.
 (Alternativamente, puedes ejecutar el script de extracción para volcar datos directamente desde Wikipedia):
 
 ```bash
@@ -92,32 +92,36 @@ bucle de entrenamiento:
 ## Estructura del proyecto
  
 ```
-Word2VecWithNumpy/
-├── images/                       
+Word2vecWithNumpy/
+├── .github/
+├── images/
 ├── papers/                       # papers usados para el desarrollo
-├── word2vec-numpy/
-    ├── data/
-        └── corpus.txt            
-    ├── embeddings/               # se genera al entrenar el modelo
-        ├── W_in.npy
-        └── word2idx.json
-    ├── tests/                    # se prueban todas las funciones de word2vec/
-        ├── __init__.py
-        ├── test_model.py
-        ├── test_preprocessing.py
-        ├── test_sampling.py
-        ├── test_train.py
-    ├── word2vec/                 # motor
-        ├── __init__.py
-        ├── preprocessing.py      # tokenizar, vocabulario, subsampling
-        ├── sampling.py           # pares (contexto, centro) + negative sampling
-        ├── model.py              # inicialización, forward, gradientes (CBOW)
-        └── train.py              # el bucle de entrenamiento (SGD)
+├── word2vec_numpy/
+│   ├── data/
+│   │   └── corpus.txt
+│   ├── embeddings/               # se genera al entrenar el modelo
+│   │   ├── .gitkeep
+│   │   ├── W_in.npy
+│   │   └── word2idx.json
+│   ├── tests/                    # se prueban todas las funciones de word2vec/
+│   │   ├── __init__.py
+│   │   ├── test_model.py
+│   │   ├── test_preprocessing.py
+│   │   ├── test_sampling.py
+│   │   └── test_train.py
+│   └── word2vec/                 # motor
+│       ├── __init__.py
+│       ├── preprocessing.py      # tokenizar, vocabulario, subsampling
+│       ├── sampling.py           # pares (contexto, centro) + negative sampling
+│       ├── model.py              # inicialización, forward, gradientes (CBOW)
+│       └── train.py              # el bucle de entrenamiento (SGD)
 ├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
 ├── corpusextract.py              # archivo para volcar datos de wikipedia para el modelo
-├── evaluate.py               # similitud coseno, vecinos más cercanos
+├── evaluate.py                   # similitud coseno, vecinos más cercanos
 ├── LICENSE
-├── main.py                   # orquesta todo el sistema
+├── main.py                       # orquesta todo el sistema
 ├── README.md
 └── requirements.txt
 ```
@@ -144,7 +148,7 @@ Próximos pasos del proyecto, agrupados por versión. Los cambios de cada versi�
 - [ ] Comprobar que la CI detecta fallos alterando hiperparámetros a propósito.
 - [ ] Hooks de pre-commit con Black y Ruff.
 - [ ] Activar Dependabot para vigilar las dependencias.
-- [ ] Unificar la ruta del corpus entre el README y `main.py`.
+- [x] Unificar la ruta del corpus entre el README y `main.py`.
 
 ### v0.3.0 — Limpieza del código
 
