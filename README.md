@@ -133,6 +133,47 @@ Detalle del bucle de entrenamiento (`forward_cbow` → `backward_cbow` →
  
 ![Bucle de entrenamiento y esquema de tensores](images/bucle_entrenamiento.png)
  
+## Results
+
+Resultados de un entrenamiento con `python main.py` tal cual está en el repo:
+
+- Corpus: 10.000 artículos de la Wikipedia en español (`wikimedia/wikipedia`, `20231101.es`), generado con `corpusextract.py`.
+- Hiperparámetros de `main.py`: `MIN_COUNT=10`, `WINDOW_SIZE=5`, `EMBEDDING_DIM=100`, `NEGATIVE_SAMPLES=5`, `LEARNING_RATE=0.025`, `EPOCHS=5`, `SEED=42`.
+- Vocabulario: 71.253 palabras; ≈6,5 M tokens tras el subsampling.
+- Tiempo de entrenamiento: ≈57 min en CPU (≈11 min por época).
+
+> El subsampling se ejecuta antes de fijar la semilla, así que los números pueden variar ligeramente entre ejecuciones.
+
+### Loss
+
+Loss media por época, tal como la imprime `train()`:
+
+| Época | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Loss media | 2.9543 | 2.6047 | 2.4490 | 2.3102 | 2.1831 |
+
+### Vecinos más cercanos
+
+Top 5 según `most_similar()` de `evaluate.py` (similitud coseno):
+
+| Palabra | Vecinos más cercanos |
+|---|---|
+| rey | emperador (0.981), germánico (0.973), trono (0.972), sacro (0.971), constantino (0.971) |
+| madrid | barcelona (0.962), dedicada (0.910), complutense (0.906), bellas (0.902), fundación (0.880) |
+| música | musicales (0.911), musical (0.858), artistas (0.838), folclórica (0.828), intérpretes (0.812) |
+| guerra | tras (0.943), campaña (0.942), aliados (0.939), retirada (0.938), tratado (0.932) |
+| lunes | jueves (0.997), sábado (0.996), miércoles (0.995), martes (0.995), viernes (0.994) |
+
+### Analogías
+
+Calculadas como `b − a + c` con la misma similitud coseno, excluyendo las tres palabras de la consulta (`evaluate.py` todavía no incluye esta función):
+
+| Analogía | Top 5 | Respuesta esperada |
+|---|---|---|
+| rey − hombre + mujer | sultán, cónclave, coronado, trono, esmalcalda | reina: posición 21 |
+| madrid − españa + francia | parís, turín, milán, pontificia, sepultados | parís: posición 1 |
+| madrid − españa + italia | milán, honor, dedicado, bolonia, lieja | roma: posición 1622 |
+
 ## Hoja de ruta
 
 Próximos pasos del proyecto, agrupados por versión. Los cambios de cada versión publicada se detallan en el [CHANGELOG](CHANGELOG.md).
